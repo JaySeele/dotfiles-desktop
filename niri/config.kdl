@@ -88,7 +88,7 @@ debug {
 // ─────────────────────────────────────────────────────────────────────────
 layout {
     // 窗口之间的缝隙宽度
-    gaps 10
+    gaps 18
 
     // 新窗口默认占比：0.5 = 屏幕一半
     default-column-width { proportion 0.5; }
@@ -485,7 +485,7 @@ binds {
     // ── 截图（niri 内置：框选后空格保存）──
     // Mod+Print { screenshot-window; }
     // Mod+Shift+Print { screenshot-screen; }
-    Mod+A { screenshot; }
+    // Mod+A { screenshot; }
 
     // ── 剪贴板历史 ──
     Mod+Alt+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
