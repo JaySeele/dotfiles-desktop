@@ -383,7 +383,7 @@ binds {
 
     // ── 启动应用 ──
     Mod+Return { spawn "kitty"; }
-    Alt+Space { spawn "dms" "ipc" "call" "launcher" "toggle"; }
+    Alt+Space { spawn "fuzzel"; }
     Mod+grave { spawn "~/.local/bin/niri-scratch"; }
     Mod+Shift+C { spawn "dms" "ipc" "call" "dash" "toggle"; }
     Mod+Shift+D { spawn "dms" "ipc" "call" "control-center" "toggle"; }
