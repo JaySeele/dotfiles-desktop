@@ -28,13 +28,6 @@ input {
     keyboard {
         xkb {
             layout "us"
-
-            // Mac 键位（纯 xkb 三键重排）：
-            //   物理 Alt（空格左边）→ Ctrl    于是 Cmd+C / Cmd+V / Cmd+S 在浏览器、编辑器、终端里直接可用
-            //   物理 Win（中间）    → Alt     与 Mac 的 Option 位置一致
-            //   物理 Ctrl（左下角） → Super   niri 的 Mod 默认是 Super，窗口快捷键都落在这颗上
-            // 副作用：niri 的 Mod+ 快捷键从「空格左边」挪到了「左下角」。
-            options "ctrl:swap_lalt_lctl_lwin"
         }
 
         numlock
@@ -189,7 +182,7 @@ window-rule {
 // ⚠️ niri 里多条 match 是「或」关系：这条规则实际对所有「非聚焦窗口」生效。
 //    若只想作用于 kitty，改成一行：match app-id="kitty" is-focused=false
 window-rule {
-    match app-id="kitty"
+    match title="kitty"
     match is-focused=false
 
     // 不透明度
@@ -390,7 +383,7 @@ binds {
 
     // ── 启动应用 ──
     Mod+Return { spawn "kitty"; }
-    Mod+Space { spawn "dms" "ipc" "call" "launcher" "toggle"; }
+    Alt+Space { spawn "dms" "ipc" "call" "launcher" "toggle"; }
     Mod+grave { spawn "~/.local/bin/niri-scratch"; }
     Mod+Shift+C { spawn "dms" "ipc" "call" "dash" "toggle"; }
     Mod+Shift+D { spawn "dms" "ipc" "call" "control-center" "toggle"; }
