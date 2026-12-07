@@ -371,6 +371,10 @@ spawn-at-startup "lxpolkit"
 // oniri：工作区里只剩一个窗口时自动最大化
 spawn-at-startup "oniri"
 
+// Clavis Shell：顶栏 + dock（DMS 的 bar/dock 已关闭）
+// 用绝对路径：niri 从显示管理器启动时不保证 PATH 含 ~/.local/bin
+spawn-at-startup "/home/soc/.local/bin/clavis-shell"
+
 
 // ─────────────────────────────────────────────────────────────────────────
 // 13 · 快捷键 binds
