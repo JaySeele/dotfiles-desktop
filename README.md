@@ -39,6 +39,38 @@ Debian Wayland 桌面配置（niri + DMS + Clavis dock）
 
 改完 `systemctl --user restart dms` 生效。
 
+## 登录管理器：greetd + tuigreet
+
+开机进 tuigreet，会话列表里选 **Niri**（默认高亮）或 **Text console (CLI)**。停在登录界面时不会启动 niri / DMS / wayvnc，是最省电的状态。
+
+| 仓库文件 | 目标路径 |
+| --- | --- |
+| `greetd/config.toml` | `/etc/greetd/config.toml` |
+| `greetd/config.direct-niri.toml` | `/etc/greetd/config.direct-niri.toml`（回滚用） |
+| `wayland-sessions/z-cli.desktop` | `/usr/local/share/wayland-sessions/z-cli.desktop` |
+
+安装（需要 root）：
+
+```bash
+sudo cp greetd/config.toml /etc/greetd/config.toml
+sudo cp greetd/config.direct-niri.toml /etc/greetd/config.direct-niri.toml
+sudo cp wayland-sessions/z-cli.desktop /usr/local/share/wayland-sessions/
+sudo systemctl enable --now getty@tty2.service   # 兜底：Ctrl+Alt+F2 文字登录
+```
+
+要点：
+
+- `--sessions /usr/local/share/wayland-sessions` 必须显式指定：niri 装在 `/usr/local`，而 tuigreet 默认只读 `/usr/share/wayland-sessions`。
+- `z-cli.desktop` 用 `z-` 前缀，保证会话列表里 Niri 排第一、默认高亮（`--remember-session` 会记住上次选择）。
+- greeter 跑在系统账号 `_greetd` 下：`/var/cache/tuigreet` 正好归它，`--remember*` 才能写入。
+- 回滚到「无 greeter 直启 niri」：`sudo cp /etc/greetd/config.direct-niri.toml /etc/greetd/config.toml && sudo reboot`。
+
+可选：在 `~/.config/zsh/.zshrc` 的 `# --- system ---` 区加恢复别名：
+
+```bash
+alias gdr='sudo cp /etc/greetd/config.direct-niri.toml /etc/greetd/config.toml && echo "✅ 已恢复直启 niri，10 秒后重启（Ctrl+C 取消）" && sleep 10 && sudo reboot'
+```
+
 ## 撤销
 
 ```bash

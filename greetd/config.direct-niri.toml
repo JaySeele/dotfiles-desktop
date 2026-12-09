@@ -1,0 +1,8 @@
+# greetd：开机直接以 soc 身份启动 niri 桌面（无 greeter，niri 退出后自动重启）
+# 这是改造前的原始配置，保留用于回滚：sudo cp 到 /etc/greetd/config.toml 后重启
+[terminal]
+vt = 1
+
+[default_session]
+command = "niri-session"
+user = "soc"

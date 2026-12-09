@@ -1,0 +1,10 @@
+# greetd：开机进 tuigreet，可选 Niri 桌面 或 纯 CLI；不登录时停在登录界面（最省电）
+# 2026-12-09 第二次修改；最原始的「无 greeter 直启 niri」备份：config.toml.bak.20261209
+[terminal]
+vt = 1
+
+[default_session]
+# --sessions 必须显式指定：niri.desktop 装在 /usr/local/share，tuigreet 默认只读 /usr/share
+command = "tuigreet --time --remember --remember-session --asterisks --sessions /usr/local/share/wayland-sessions"
+# greeter 用系统自带的 _greetd 账号，/var/cache/tuigreet 正好归它，--remember 才能写
+user = "_greetd"
