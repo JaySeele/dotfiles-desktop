@@ -2,3 +2,9 @@
 *.swp
 *.swo
 *~
+
+# DMS 运行态备份/标记（配置目录整目录软链到 ~/.config/dms）
+dms/*.bak*
+dms/*.pre-*
+dms/.changelog-*
+dms/.firstlaunch

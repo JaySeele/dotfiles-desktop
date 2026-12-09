@@ -1,0 +1,8 @@
+{
+  "clavisDock": {
+    "enabled": true,
+    "autoHide": true,
+    "position": "bottom",
+    "magnificationScale": 170
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "clavisDock",
+  "name": "Clavis Dock",
+  "description": "调节底部 Clavis dock 的位置、图标大小、放大与自动隐藏",
+  "version": "1.0.0",
+  "author": "soc",
+  "icon": "dock",
+  "type": "widget",
+  "component": "./ClavisDockWidget.qml",
+  "settings": "./ClavisDockSettings.qml",
+  "permissions": ["settings_read", "settings_write"],
+  "requires_dms": ">=2.0.0"
+}
