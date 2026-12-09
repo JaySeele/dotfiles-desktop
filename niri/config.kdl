@@ -53,21 +53,19 @@ input {
 
 // 外接屏 KTC H24T7（DP-1）作为主屏：放坐标原点并抢焦点，新窗口 / 工作区默认开在这里。
 output "DP-1" {
-    // 面板支持 2560x1440@180；线材 / 链路不稳会回退，可改 165 / 144
+    // 外接主屏 KTC H24T7：保持原生 2560x1440，供桌面使用
     mode "2560x1440@184.998"
     scale 1
     position x=0 y=0
     focus-at-startup
 }
 
-// 笔记本内置屏（eDP-1）作副屏，摆在外接屏右侧。
-// 想彻底关掉内置屏：取消下面 `// off` 的注释。
-// 当前用 1920x1200（16:10，远程访问省带宽）；要原生清晰度可改成 2560x1440@165.003。
+// 笔记本内置屏（eDP-1）：VNC 镜像这块屏（wayvnc -o eDP-1），不影响 DP-1 主屏。
+// 1920x1200（16:10）省带宽；要原生清晰度改成 2560x1440@165.003。
 output "eDP-1" {
     mode "1920x1200@165.003"
     scale 1
     position x=2560 y=0
-    // off
 }
 
 
@@ -525,7 +523,10 @@ binds {
 //   dms/outputs.kdl 里 eDP-1 的 position x=0 与上面 x=2560 冲突
 // 想让手写值优先，就把对应 include 移到前面（或删掉）。
 // ─────────────────────────────────────────────────────────────────────────
-include "dms/outputs.kdl"
+// DMS 会按显示器 profile 重写 dms/outputs.kdl 并在启动时应用，导致分辨率被弹回 2560x1440。
+// 这里改由手写 output 段接管（DP-1 主屏 2560x1440 / eDP-1 1920x1200 供 VNC 镜像），不再 include 该文件。
+// 需要 DMS 管理显示器时再取消注释。
+// include "dms/outputs.kdl"
 include "dms/binds.kdl"
 include "dms/layout.kdl"
 include "dms/windowrules.kdl"
