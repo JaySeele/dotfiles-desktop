@@ -7,6 +7,7 @@ tags:
   - 网络配置
 type: 配置说明
 date: 2026-11-26
+updated: 2026-12-11
 ---
 
 # Clash Verge Rev 公共分流配置同步说明
@@ -19,7 +20,7 @@ date: 2026-11-26
 
 | 文件 | 作用 |
 |---|---|
-| `Script.js` | 自动把 GitHub、OpenCode 切换到自动测速组；Bing 走直连；翻译服务按规则分流 |
+| `Script.js` | 全局扩展脚本（所有订阅生效）：GitHub/OpenCode 走自动测速组，dshd 专用 `⚡DSH自动`（只用 AnyTLS、2 分钟健康检查）；Bing 直连；翻译服务分流；组名缺失时自动跳过 |
 | `Merge.yaml` | Clash Verge Rev 的公共合并配置 |
 
 > [!danger] 不要把敏感配置上传到公共仓库
@@ -126,7 +127,7 @@ cp Merge.yaml "$PROFILE/Merge.yaml"
 在 Clash Verge Rev 的规则页面检查前几条规则，应该能看到类似内容：
 
 ```text
-DOMAIN-SUFFIX,opencode.ai,♻️自动选择
+DOMAIN-SUFFIX,opencode.ai,⚡DSH自动
 DOMAIN-SUFFIX,github.com,♻️自动选择
 DOMAIN,www.bing.com,DIRECT
 DOMAIN,r.bing.com,DIRECT
@@ -146,6 +147,32 @@ DOMAIN,edge.microsoft.com,DIRECT
 3. 当前订阅节点是否过期；
 4. 自动测速组是否选中了可用节点；
 5. 是否需要为新的域名添加专门规则。
+
+### ⚡DSH自动 组（dshd 专用）
+
+> [!info] 2026-12-11 新增
+> dshd（DSH Desktop）跑任务时偶发 `Connection error.`（TRANSPORT）/ `Request timed out.`。
+> 排查发现 `opencode.ai` 落到订阅自带的自动测速组：健康检查间隔 1800s、tolerance 0，
+> 且候选里有大量 hy2(UDP) 节点；url-test 只挑延迟最低的，经常选中 hy2。
+> hy2 丢包/限速时会静默 stall，最长要等 30 分钟才会切换节点，
+> dsh 的秒级重试全部打在坏节点上。
+
+现在的分流（组名按订阅动态解析，不写死）：
+
+| 目标 | 走的组 | 关键参数 |
+|---|---|---|
+| `opencode.ai` | `⚡DSH自动` | 只用 AnyTLS(TCP) 节点；健康检查 `https://opencode.ai/`；interval 120s；tolerance 150ms |
+| `github.com`、Yandex、Brave 翻译 | 订阅的自动组（`♻️自动选择` / `自动选择`） | interval 300s；tolerance 100ms |
+
+> [!warning] Script.js 是全局扩展脚本，对所有订阅生效
+> 脚本只使用当前配置里真实存在的组名：优先 `♻️自动选择`，没有就用任意 `url-test` 组；
+> 实在没有自动组就跳过这些代理规则（回落 MATCH）。这样切换订阅时不会留下
+> 指向不存在组的规则，避免 mihomo 校验失败、整份配置起不来
+> （2026-12-11 用 `verge-mihomo -t` 实测过无自动组的订阅）。
+
+> [!tip] 节点列表是动态的
+> `⚡DSH自动` 的成员从自动组的节点里筛「名字带 `(AnyTLS)` 或类型是 anytls」得到，
+> 机场换节点或改名都不用改 `Script.js`；订阅里一个 AnyTLS 都没有时退回整份节点列表。
 
 ---
 
