@@ -1,14 +1,13 @@
 # dotfiles-desktop
 
-Debian Wayland 桌面配置（niri + DMS + Clavis Shell）。`aerospace` 是 macOS 存档，不参与链接。
+两台机器的桌面配置：macOS 用 AeroSpace（仅存档，未安装），Debian 用 niri + DMS + Clavis Shell。
 
 ## 目录结构
 
 ```
-aerospace/            AeroSpace 配置（macOS，仅存档）
-clash/                Clash 配置
-install.sh            建软链（路径无关，仓库放哪都行）
-DebianConfig/         Debian 这台机的全部桌面配置与源码
+MacConfig/            macOS 专属
+└── aerospace/        AeroSpace 配置（仅存档；未安装，AeroSpace 固定读 ~/.aerospace.toml）
+DebianConfig/         Debian 专属：这台机的全部桌面配置与源码
 ├── niri/             niri 配置（含 dms/ 片段）
 ├── dms/              DankMaterialShell 配置（整目录软链，含 clavisDock 插件）
 ├── systemd/          用户单元 drop-in（wayvnc 输出 eDP-1）
@@ -18,6 +17,8 @@ DebianConfig/         Debian 这台机的全部桌面配置与源码
 ├── key-cli/          key 命令源码（clavis 的系统后端）
 ├── m3shapes/         M3Shapes QML 插件源码（clavis 的图形依赖）
 └── bin/clavis-shell  启动器（install.sh 链到 ~/.local/bin）
+clash/                两台共用（mihomo 配置）
+install.sh            按 uname 分派（路径无关，仓库放哪都行）
 ```
 
 ## 安装 / 重建软链
@@ -28,7 +29,10 @@ DebianConfig/         Debian 这台机的全部桌面配置与源码
 ./install.sh
 ```
 
-会创建这些软链：
+脚本用 `uname -s` 分派：
+
+- **macOS（Darwin）**：只打印提示，**不建任何链接**。AeroSpace 未安装；以后要装，把 `MacConfig/aerospace/aerospace.toml` 复制到 `~/.aerospace.toml`。
+- **Linux（Debian）**：建下面这些链。
 
 | 目标 | 源 |
 | --- | --- |
@@ -42,6 +46,14 @@ DebianConfig/         Debian 这台机的全部桌面配置与源码
 
 > `dms/` 整目录软链后，DMS 的运行态文件（`settings.json`、`monitors.json`、`plugin_settings.json`、`plugins/`）都会落在仓库里。
 > 备份类文件（`settings.json.bak-*`、`*.pre-*`、`.changelog-*`、`.firstlaunch`）和 niri 的 `config.kdl.backup*` 已在 `.gitignore` 里忽略。
+
+## macOS（AeroSpace）
+
+- `MacConfig/aerospace/aerospace.toml` 是存档配置；AeroSpace 未安装，不建链。
+- 安装 AeroSpace 后：`cp MacConfig/aerospace/aerospace.toml ~/.aerospace.toml`（AeroSpace 固定读这个路径）。
+- macOS 上不要创建 `~/.config/{niri,dms}` 等 Debian 链接；`install.sh` 的 Darwin 分支不会创建。
+- 从旧版仓库升级过来时，`~/.config/niri` 可能还指向已搬走的 `desktop/niri`，直接 `rm ~/.config/niri` 删掉这条悬空链。
+
 
 ## Clavis 三件套
 
