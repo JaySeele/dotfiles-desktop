@@ -4,7 +4,17 @@
 *~
 
 # DMS 运行态备份/标记（配置目录整目录软链到 ~/.config/dms）
-dms/*.bak*
-dms/*.pre-*
-dms/.changelog-*
-dms/.firstlaunch
+DebianConfig/dms/*.bak*
+DebianConfig/dms/*.pre-*
+DebianConfig/dms/.changelog-*
+DebianConfig/dms/.firstlaunch
+
+# niri 保存配置时自动生成的 *.backup<时间戳>（~/.config/niri 整目录软链）
+DebianConfig/niri/*.backup*
+
+# DebianConfig 下三个源码 checkout 的本地环境与构建产物
+# （各自目录里的 .gitignore 已覆盖各自的 build/，这里只补 venv 与 Python 缓存）
+DebianConfig/key-cli/.venv/
+DebianConfig/key-cli/src/*.egg-info/
+DebianConfig/**/__pycache__/
+DebianConfig/clavis/.git/

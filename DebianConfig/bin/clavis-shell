@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Clavis Shell 启动器：原生模块从源码 build 树加载。
+# 位置无关：脚本在 <repo>/DebianConfig/bin/ 下，仓库整体搬家后不需要改这里。
+set -euo pipefail
+self=$(readlink -f "$0")
+cfg_dir=$(dirname "$(dirname "$self")")
+
+export QML_IMPORT_PATH="$cfg_dir/clavis/build/qml:$HOME/.local/share/clavis-stubs:/usr/local/lib/qt6/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+export MALLOC_CONF="${MALLOC_CONF-thp:never,narenas:4,dirty_decay_ms:3000}"
+exec qs -c clavis

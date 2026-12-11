@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "configurations": [
+    {
+      "id": "auto_ea9abafa",
+      "name": "",
+      "outputs": {
+        "DP-1": {
+          "mode": "2560x1440@184.998",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1.066667,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "eDP-1": {
+          "mode": "1920x1200@165.003",
+          "position": {
+            "x": 3072,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": true,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_5af6115",
+      "name": "",
+      "outputs": {
+        "eDP-1": {
+          "mode": "2560x1440@165.003",
+          "position": {
+            "x": 2560,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    }
+  ]
+}
