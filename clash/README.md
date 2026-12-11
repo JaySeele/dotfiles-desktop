@@ -20,7 +20,7 @@ updated: 2026-12-11
 
 | 文件 | 作用 |
 |---|---|
-| `Script.js` | 全局扩展脚本（所有订阅生效）：GitHub/OpenCode 走自动测速组，dshd 专用 `⚡DSH自动`（只用 AnyTLS、2 分钟健康检查）；Bing 直连；翻译服务分流；组名缺失时自动跳过 |
+| `Script.js` | 全局扩展脚本（所有订阅生效）：GitHub/OpenCode 走自动测速组，dshd 专用 `⚡DSH自动`（只用 AnyTLS、30 秒健康检查）；Bing 直连；翻译服务分流；组名缺失时自动跳过 |
 | `Merge.yaml` | Clash Verge Rev 的公共合并配置 |
 
 > [!danger] 不要把敏感配置上传到公共仓库
@@ -161,7 +161,7 @@ DOMAIN,edge.microsoft.com,DIRECT
 
 | 目标 | 走的组 | 关键参数 |
 |---|---|---|
-| `opencode.ai` | `⚡DSH自动` | 只用 AnyTLS(TCP) 节点；健康检查 `https://opencode.ai/`；interval 120s；tolerance 150ms |
+| `opencode.ai` | `⚡DSH自动` | 只用 AnyTLS(TCP) 节点；健康检查 `https://opencode.ai/`；interval 30s；tolerance 150ms |
 | `github.com`、Yandex、Brave 翻译 | 订阅的自动组（`♻️自动选择` / `自动选择`） | interval 300s；tolerance 100ms |
 
 > [!warning] Script.js 是全局扩展脚本，对所有订阅生效

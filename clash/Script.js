@@ -52,8 +52,10 @@ function main(config, profileName) {
   // 处理：
   //   - 自动组 检查周期缩到 300s、tolerance 100ms（GitHub / Yandex 一起受益）；
   //   - 新建 ⚡DSH自动：只保留 AnyTLS（TLS/TCP）节点、健康检查直接打
-  //     opencode.ai、interval 120s、tolerance 150ms（延迟相近时不来回切节点，
+  //     opencode.ai、interval 30s、tolerance 150ms（延迟相近时不来回切节点，
   //     避免打断长连接）；订阅没有 AnyTLS 节点时退回用整份列表，组不会为空；
+  //     30s 是按 dsh 重试窗口倒推的：5 次重试（0.5→8s 退避）约 35s，
+  //     检查周期必须小于它，否则节点挂了也来不及在重试期间切走；
   //   - opencode.ai 规则改指该组；建不出组时退回自动组，再没有就不加规则。
   //   - 节点列表每次从订阅的自动组动态取，机场改名/换节点不用手改这里。
   const AUTO_NAMES = ['♻️自动选择', '自动选择'];
@@ -78,7 +80,7 @@ function main(config, profileName) {
           name: DSH_GROUP,
           type: 'url-test',
           url: 'https://opencode.ai/',
-          interval: 120,
+          interval: 30,
           tolerance: 150,
           timeout: 5000,
           lazy: false,
