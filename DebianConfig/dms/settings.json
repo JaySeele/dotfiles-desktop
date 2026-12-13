@@ -416,61 +416,7 @@
       "playerStyle": "material"
     }
   },
-  "desktopWidgetInstances": [
-    {
-      "id": "dw_1792718026002_5osw1qx72",
-      "widgetType": "desktopClock",
-      "name": "Clock",
-      "enabled": true,
-      "config": {
-        "style": "digital",
-        "transparency": 0.13,
-        "colorMode": "primary",
-        "customColor": "#ffffff",
-        "showDate": false,
-        "showAnalogNumbers": false,
-        "showAnalogSeconds": true,
-        "displayPreferences": [
-          "all"
-        ],
-        "fontFamily": "VictorMono Nerd Font Mono",
-        "weight": 200,
-        "italic": true,
-        "twoTone": true,
-        "showDigitalSeconds": true
-      }
-    },
-    {
-      "id": "dw_1792718054739_odqqwvd40",
-      "widgetType": "systemMonitor",
-      "name": "System Monitor",
-      "enabled": true,
-      "config": {
-        "showHeader": false,
-        "transparency": 0.55,
-        "colorMode": "primary",
-        "customColor": "#ffffff",
-        "showCpu": true,
-        "showCpuGraph": false,
-        "showCpuTemp": true,
-        "showGpuTemp": true,
-        "gpuPciId": "1002:73df",
-        "showMemory": true,
-        "showMemoryGraph": false,
-        "showNetwork": false,
-        "showNetworkGraph": true,
-        "showDisk": true,
-        "showTopProcesses": false,
-        "topProcessCount": 10,
-        "topProcessSortBy": "cpu",
-        "layoutMode": "list",
-        "graphInterval": 600,
-        "displayPreferences": [
-          "all"
-        ]
-      }
-    }
-  ],
+  "desktopWidgetInstances": [],
   "displayProfileAutoSelect": false,
   "displayNameMode": "system",
   "acLockTimeout": 0,
@@ -726,5 +672,8 @@
   "notificationCompactMode": true,
   "notificationDedupeEnabled": false,
   "notificationHistoryMaxAgeDays": 1,
-  "lockScreenPowerOffMonitorsOnLock": false
+  "lockScreenPowerOffMonitorsOnLock": false,
+  "audioMono": false,
+  "audioShowStreamDevices": false,
+  "useSystemSoundTheme": false
 }
